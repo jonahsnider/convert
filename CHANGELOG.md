@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.2.1](https://github.com/jonahsnider/convert/compare/v8.2.0...v8.2.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* sort illuminance best units from smallest to largest ([#897](https://github.com/jonahsnider/convert/issues/897)) ([d04be3b](https://github.com/jonahsnider/convert/commit/d04be3bcdddda5814147cce3f8785097f63e3ae3))
+* use exact pound-force, kip, poundal and psi ratios ([#898](https://github.com/jonahsnider/convert/issues/898)) ([a85696e](https://github.com/jonahsnider/convert/commit/a85696e2a04d77d2be8964340596c8ef8497feba))
+
 ## [8.2.0](https://github.com/jonahsnider/convert/compare/v8.1.0...v8.2.0) (2026-11-19)
 
 
