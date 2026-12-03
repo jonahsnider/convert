@@ -29,7 +29,7 @@ export type BestConversionOptions<U extends BestUnits = BestUnits> = {
 };
 
 // @public
-export type BestKind = 'metric' | 'imperial';
+export type BestKind = 'metric' | 'imperial' | 'british-imperial';
 
 // Warning: (ae-forgotten-export) The symbol "BestUnits_2" needs to be exported by the entry point index.d.ts
 //

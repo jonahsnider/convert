@@ -1,6 +1,7 @@
 import { expandUnits } from '../conversions/macros/expand.ts';
 import type { Conversions, MeasureEntry } from '../conversions/types.ts';
 import { MeasureKind } from '../types/public.ts';
+import { getBestUnitNames } from './generate-best-units.ts';
 
 function escapeString(s: string): string {
 	return s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -26,9 +27,10 @@ export function generateConversions(conversions: Conversions): string {
 	for (const [kind, measure] of conversions) {
 		const kindName = `MeasureKind.${MeasureKind[kind]}`;
 
-		const metric = Array.isArray(measure.best) ? measure.best : measure.best.metric;
-		const imperial = Array.isArray(measure.best) ? measure.best : measure.best.imperial;
-		const bestStr = `{ metric: ${serializeStringArray(metric)}, imperial: ${serializeStringArray(imperial)} }`;
+		const metric = getBestUnitNames(measure, 'metric');
+		const imperial = getBestUnitNames(measure, 'imperial');
+		const britishImperial = getBestUnitNames(measure, 'british-imperial');
+		const bestStr = `{ metric: ${serializeStringArray(metric)}, imperial: ${serializeStringArray(imperial)}, 'british-imperial': ${serializeStringArray(britishImperial)} }`;
 
 		const units = expandUnits(measure.units)
 			.map((u) => serializeUnit(u))

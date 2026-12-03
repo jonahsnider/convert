@@ -1,5 +1,6 @@
-import { describe } from 'vitest';
+import { describe, expect, expectTypeOf, test } from 'vitest';
 import { assertConversions } from '../../../test/assert-conversion.ts';
+import { convert } from '../convert.ts';
 
 describe('conversions', () => {
 	assertConversions([
@@ -29,4 +30,30 @@ describe('conversions', () => {
 
 		{ from: [1, 'US legal cup'], to: [240 + 0.000_000_000_000_03, 'mL'] },
 	]);
+});
+
+describe('best units', () => {
+	test('imperial uses US customary units', () => {
+		expect(convert(10, 'L').to('best', 'imperial').toString(2)).toBe('2.64 gal');
+	});
+
+	test('british-imperial uses imperial fluid ounces, pints, and gallons', () => {
+		expect(convert(100, 'mL').to('best', 'british-imperial').toString(2)).toBe('3.52 imp fl oz');
+		expect(convert(1, 'L').to('best', 'british-imperial').toString(2)).toBe('1.76 imp pt');
+		expect(convert(10, 'L').to('best', 'british-imperial').toString(2)).toBe('2.20 imp gal');
+		expect(convert(20, 'imp fl oz').to('best', 'british-imperial').toString()).toBe('1 imp pt');
+		expect(convert(8, 'imp pt').to('best', 'british-imperial').toString()).toBe('1 imp gal');
+
+		expectTypeOf(convert(1, 'L').to('best', 'british-imperial').unit).toEqualTypeOf<
+			'imp fl oz' | 'imp pt' | 'imp gal'
+		>();
+	});
+
+	test('british-imperial supports exclude', () => {
+		expect(
+			convert(10, 'L')
+				.to('best', 'british-imperial', { exclude: ['imp gal'] })
+				.toString(2),
+		).toBe('17.60 imp pt');
+	});
 });
