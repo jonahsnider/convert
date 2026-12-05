@@ -6,6 +6,7 @@ export const volume: Measure = {
 	best: {
 		metric: ['mL', 'L'],
 		imperial: ['tsp', 'tbsp', 'fl oz', 'cup', 'pt', 'qt', 'gal'],
+		'british-imperial': ['imp fl oz', 'imp pt', 'imp gal'],
 	},
 	units: [
 		{

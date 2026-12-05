@@ -89,7 +89,7 @@ function convertToBest<Q extends number | bigint, U extends Unit>(
 	exclude: readonly string[] | undefined,
 ): BestConversion<Q, BestUnitsForUnit<U>> {
 	const fromMeasure = unitsObject[from][0];
-	const best = bestUnits[kind === 'imperial' ? 1 : 0][fromMeasure];
+	const best = bestUnits[kind === 'imperial' ? 1 : kind === 'british-imperial' ? 2 : 0][fromMeasure];
 
 	const smallestUnit = best[0][0];
 
