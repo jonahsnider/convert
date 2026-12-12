@@ -30,10 +30,14 @@ export const volume: Measure = {
 		{ names: ['cubic yard', 'cubic yards'], symbols: ['cu yd', 'yd3', 'yd³'], ratio: 0.764_554_857_984 },
 		// https://en.wikipedia.org/wiki/Cubic_foot
 		{ names: ['cubic foot', 'cubic feet'], symbols: ['cu ft', 'ft3', 'ft³'], ratio: 0.028_316_846_592 },
-		{ names: ['board foot', 'board feet'], ratio: 0.002_359_737 },
+		// https://en.wikipedia.org/wiki/Board_foot
+		// 1 board foot = 144 cubic inches, exactly
+		{ names: ['board foot', 'board feet'], ratio: 0.002_359_737_216 },
 		// https://en.wikipedia.org/wiki/Cubic_inch
 		{ names: ['cubic inch', 'cubic inches'], symbols: ['cu in', 'in3', 'in³'], ratio: 0.000_016_387_064 },
-		{ names: ['measurement ton', 'measurement tons'], symbols: ['MTON'], ratio: 1.133 },
+		// https://en.wikipedia.org/wiki/Ton#Units_of_volume
+		// 1 measurement ton = 40 cubic feet, exactly
+		{ names: ['measurement ton', 'measurement tons'], symbols: ['MTON'], ratio: 1.132_673_863_68 },
 		// 36 imperial gallons * 4.54609 L/gallon = 163.65924 L
 		// https://www.legislation.gov.uk/ukpga/1910/8/pdfs/ukpga_19100008_en.pdf
 		// https://www.legislation.gov.uk/ukpga/1985/72/schedule/1
@@ -85,7 +89,8 @@ export const volume: Measure = {
 		// https://en.wikipedia.org/wiki/Gallon#US_dry_gallon
 		{ names: ['US dry gallon'], symbols: ['US dry gal'], ratio: 4.404_883_770_86e-3 },
 		// https://en.wikipedia.org/wiki/Barrel_(unit)#Dry_goods_in_the_US
-		{ names: ['US dry barrel', 'US dry barrels'], symbols: ['US dry bbl'], ratio: 115.6e-3 },
+		// 1 US dry barrel = 7056 cubic inches, exactly
+		{ names: ['US dry barrel', 'US dry barrels'], symbols: ['US dry bbl'], ratio: 115.627_123_584e-3 },
 		// https://en.wikipedia.org/wiki/Quart#US_dry_quart
 		{ names: ['US dry quart'], symbols: ['US dry qt'], ratio: 1.101_220_942_715e-3 },
 		// https://en.wikipedia.org/wiki/Pint#US_dry_pint
