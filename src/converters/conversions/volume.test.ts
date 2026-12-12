@@ -3,7 +3,9 @@ import { assertConversions } from '../../../test/assert-conversion.ts';
 
 describe('conversions', () => {
 	assertConversions([
-		{ from: [1, 'US dry barrel'], to: [115.6, 'L'] },
+		// 1 US dry barrel = 7056 cubic inches, exactly
+		{ from: [1, 'US dry barrel'], to: [115.627_123_584, 'L'] },
+		{ from: [1, 'US dry barrel'], to: [7056, 'in3'] },
 		{ from: [1, 'US peck'], to: [8.809_767_541_72, 'L'] },
 		{ from: [1, 'US dry gallon'], to: [4.404_883_770_86, 'L'] },
 		{ from: [1, 'US dry quart'], to: [1.101_220_942_715, 'L'] },
@@ -21,6 +23,12 @@ describe('conversions', () => {
 		{ from: [1, 'ft3'], to: [0.028_316_846_592, 'm3'] },
 		{ from: [1, 'yd3'], to: [0.764_554_857_984, 'm3'] },
 		{ from: [27, 'ft3'], to: [1, 'yd3'] },
+
+		// 1 board foot = 144 cubic inches and 1 measurement ton = 40 cubic feet, exactly
+		{ from: [1, 'board foot'], to: [0.002_359_737_216, 'm3'] },
+		{ from: [1, 'board foot'], to: [144 + 0.000_000_000_000_03, 'in3'] },
+		{ from: [1, 'MTON'], to: [1.132_673_863_68, 'm3'] },
+		{ from: [1, 'MTON'], to: [40, 'ft3'] },
 
 		// 1 mile = 1760 yd = 5280 ft, so a cubic mile is 1760^3 cubic yards = 5280^3 cubic feet
 		{ from: [1, 'cubic mile'], to: [4_168_181_825.440_579_4, 'm3'] },
