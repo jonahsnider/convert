@@ -269,7 +269,7 @@
 		"oxlint": "1.97.0",
 		"oxlint-tsgolint": "7.0.2009",
 		"size-limit": "14.3.0",
-		"tsx": "4.23.15",
+		"tsx": "4.23.16",
 		"typedoc": "0.28.20",
 		"typescript": "6.0.3",
 		"vitest": "5.1.2",
