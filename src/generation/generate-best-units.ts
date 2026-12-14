@@ -9,9 +9,19 @@ type BestEntry = {
 	unit: string;
 };
 
+const bestKinds = ['metric', 'imperial', 'british-imperial'] as const satisfies readonly BestKind[];
+
+export function getBestUnitNames(measure: Measure, kind: BestKind): string[] {
+	if (Array.isArray(measure.best)) {
+		return measure.best;
+	}
+
+	return measure.best[kind] ?? measure.best.imperial;
+}
+
 function getBestUnitsByMeasure(measure: Measure, kind: BestKind): BestEntry[] {
 	const flattened = new Map(flattenMeasure(measure).flatMap((entry) => entry.names.map((name) => [name, entry])));
-	const best = Array.isArray(measure.best) ? measure.best : measure.best[kind];
+	const best = getBestUnitNames(measure, kind);
 
 	const result: BestEntry[] = [];
 
@@ -60,39 +70,30 @@ function createLookupArray(measures: Conversions, kind: BestKind): string {
 export function generateBestUnits(measures: Conversions): string {
 	const bestUnits: Record<BestKind, string[]> = {
 		imperial: [],
+		'british-imperial': [],
 		metric: [],
 	};
 
 	for (const measure of measures.values()) {
-		if (Array.isArray(measure.best)) {
-			for (const element of measure.best) {
-				bestUnits.metric.push(element);
-				bestUnits.imperial.push(element);
-			}
-		} else {
-			for (const element of measure.best.metric) {
-				bestUnits.metric.push(element);
-			}
-
-			for (const element of measure.best.imperial) {
-				bestUnits.imperial.push(element);
+		for (const kind of bestKinds) {
+			for (const element of getBestUnitNames(measure, kind)) {
+				bestUnits[kind].push(`'${element}'`);
 			}
 		}
 	}
-
-	bestUnits.imperial = bestUnits.imperial.map((unit) => `'${unit}'`);
-	bestUnits.metric = bestUnits.metric.map((unit) => `'${unit}'`);
 
 	const code: string[] = [
 		`// Generated at ${new Date().toLocaleString()}`,
 		'',
 		'export const bestUnits = [',
 		`  ${createLookupArray(measures, 'metric')},`,
-		`  ${createLookupArray(measures, 'imperial')}`,
+		`  ${createLookupArray(measures, 'imperial')},`,
+		`  ${createLookupArray(measures, 'british-imperial')}`,
 		'] as const;',
 		'',
 		'export type BestUnits = {',
 		`  imperial: ${bestUnits.imperial.join(' | ')};`,
+		`  'british-imperial': ${bestUnits['british-imperial'].join(' | ')};`,
 		`  metric: ${bestUnits.metric.join(' | ')};`,
 		'};',
 	];

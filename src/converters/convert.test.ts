@@ -74,6 +74,13 @@ describe('best conversions', () => {
 		expect(convert(0.001, 'days').to('best', 'metric').toString()).toMatchInlineSnapshot(`"1.44 min"`);
 	});
 
+	test('british-imperial falls back to imperial units', () => {
+		expect(convert(3.5, 'km').to('best', 'british-imperial').toString(2)).toBe('2.17 mi');
+		expect(convert(80, 'kg').to('best', 'british-imperial').toString(2)).toBe('176.37 lb');
+
+		expectTypeOf(convert(80, 'kg').to('best', 'british-imperial').unit).toEqualTypeOf<'oz' | 'lb'>();
+	});
+
 	describe('exclude', () => {
 		test('skips excluded units', () => {
 			expect(convert(1200, 'm').to('best', 'imperial').unit).toBe('yd');

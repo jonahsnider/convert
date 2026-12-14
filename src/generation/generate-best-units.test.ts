@@ -27,3 +27,24 @@ test('throws when best units are not sorted from smallest to largest', () => {
 		'[RangeError: Best units must be sorted from smallest to largest, but cm comes after km]',
 	);
 });
+
+test('british-imperial best units fall back to imperial best units', () => {
+	const conversions: Conversions = new Map([
+		[
+			MeasureKind.Length,
+			{
+				kind: MeasureKind.Length,
+				best: { metric: ['m'], imperial: ['ft'] },
+				units: [
+					{ names: ['meter'], symbols: ['m'], ratio: 1 },
+					{ names: ['foot'], symbols: ['ft'], ratio: 0.3048 },
+				],
+			},
+		],
+	]);
+
+	const code = generateBestUnits(conversions);
+
+	expect(code).toContain(`[[["m",1]]],\n  [[["ft",1]]],\n  [[["ft",1]]]\n]`);
+	expect(code).toContain(`'british-imperial': 'ft';`);
+});

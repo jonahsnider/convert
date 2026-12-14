@@ -37,6 +37,7 @@ describe('conversions', () => {
 			{ from: ['500m 3km'], to: [3.5, 'km'] },
 			{ from: ['500m 3km', 'metric'], to: [3.5, 'km'] },
 			{ from: ['500m 3km', 'imperial'], to: [2.174_799_172_830_668_6, 'mi'] },
+			{ from: ['1L 500mL', 'british-imperial'], to: [2.639_630_979_589_053_4, 'imp pt'] },
 		])('$from -> $to', ({ from, to }) => {
 			// biome-ignore lint/suspicious/noExplicitAny: test case
 			const result = convertMany(from[0] as any).to('best', from[1] as any);

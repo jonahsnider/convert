@@ -23,6 +23,7 @@ export enum MeasureKind {
 
 /**
  * The kinds of best units to use.
+ * `'imperial'` uses US customary units, and `'british-imperial'` uses British imperial units, like imperial pints and gallons.
  * @public
  */
-export type BestKind = 'metric' | 'imperial';
+export type BestKind = 'metric' | 'imperial' | 'british-imperial';

@@ -75,10 +75,14 @@ const duration = convert(36, "h").to("best");
 "duration is " + duration;
 // -> duration is 1.5d
 
-// You can also specify to use a specific kind of units (metric or imperial, metric is default)
+// You can also specify to use a specific kind of units (metric, imperial, or british-imperial, metric is default)
 convert(3.5, "km").to("best"); // -> { quantity: 3.5, unit: 'km', toString: () => '3.5 km' }
 convert(3.5, "km").to("best", "metric"); // -> { quantity: 3.5, unit: 'km', toString: () => '3.5 km' }
 convert(3.5, "km").to("best", "imperial"); // -> { quantity: 2.17, unit: 'mi', toString: () => '3.5 mi' }
+
+// "imperial" uses US customary units, while "british-imperial" uses British imperial units where they differ
+convert(10, "L").to("best", "imperial"); // -> { quantity: 2.64, unit: 'gal', toString: () => '2.64 gal' }
+convert(10, "L").to("best", "british-imperial"); // -> { quantity: 2.2, unit: 'imp gal', toString: () => '2.2 imp gal' }
 
 // You can exclude units you never want to be picked
 convert(1200, "m").to("best", "imperial"); // -> { quantity: 1312.34, unit: 'yd', toString: () => '1312.34 yd' }
