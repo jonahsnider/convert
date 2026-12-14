@@ -1,5 +1,17 @@
 # Changelog
 
+## [8.3.0](https://github.com/jonahsnider/convert/compare/v8.2.1...v8.3.0) (2026-12-14)
+
+
+### Features
+
+* add british-imperial best units ([#900](https://github.com/jonahsnider/convert/issues/900)) ([010719b](https://github.com/jonahsnider/convert/commit/010719bf9ecdb8fe902c3ef29ca16e833914d302)), refs [#676](https://github.com/jonahsnider/convert/issues/676)
+
+
+### Bug Fixes
+
+* **volume:** use exact board foot, measurement ton and US dry barrel ratios ([#901](https://github.com/jonahsnider/convert/issues/901)) ([32784e7](https://github.com/jonahsnider/convert/commit/32784e7f1ebbce4c8d028b40470fd6f721583c80))
+
 ## [8.2.1](https://github.com/jonahsnider/convert/compare/v8.2.0...v8.2.1) (2026-12-01)
 
 
