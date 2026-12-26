@@ -6,7 +6,9 @@ describe('conversions', () => {
 	assertConversions([
 		{ from: [1, 'lux'], to: [1, 'lm/m2'] },
 		{ from: [1, 'ph'], to: [10_000, 'lx'] },
-		{ from: [1, 'fc'], to: [10.764, 'lx'] },
+		// 1 fc = 1 lm/ft² = 1 / 0.3048² lx, exactly
+		{ from: [1, 'fc'], to: [10.763_910_416_709_722, 'lx'] },
+		{ from: [1000, 'lx'], to: [92.903_04, 'fc'] },
 		{ from: [1, 'klx'], to: [1000, 'lx'] },
 		{ from: [1000, 'mlx'], to: [1, 'lx'] },
 	]);
