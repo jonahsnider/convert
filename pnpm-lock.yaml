@@ -246,8 +246,8 @@ importers:
         specifier: 0.15.0
         version: 0.15.0
       zshy:
-        specifier: 0.8.1
-        version: 0.8.1(typescript@6.0.3)
+        specifier: 0.9.0
+        version: 0.9.0(typescript@6.0.3)
 
 packages:
 
@@ -2078,11 +2078,11 @@ packages:
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
-  zshy@0.8.1:
-    resolution: {integrity: sha512-fJcFp6zVlrdFT25dCn3d7lYu8zEZ6T1jsG3i7f+xlcIgqXYuYa8D/IyLktNajlF+Go213uufTfV1RdqOSA9dNQ==}
+  zshy@0.9.0:
+    resolution: {integrity: sha512-P8/85wbwqaj/EscKw2kK92I8iydGSp7uH6Lae+qmK+XxgtAPbdxk1jS1iX9/0cJ+Yo09vVkVT/C5wwgzkFcwyw==}
     hasBin: true
     peerDependencies:
-      typescript: '>5.5.0 <7.0.0'
+      typescript: '>=7.1.0'
 
 snapshots:
 
@@ -3538,7 +3538,7 @@ snapshots:
 
   zod@4.6.7: {}
 
-  zshy@0.8.1(typescript@6.0.3):
+  zshy@0.9.0(typescript@6.0.3):
     dependencies:
       arg: 5.0.2
       fast-glob: 3.3.3
