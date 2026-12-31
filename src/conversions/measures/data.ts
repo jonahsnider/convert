@@ -26,7 +26,8 @@ export const data: Measure = {
 			ratio: 4,
 		},
 
-		{ names: ['byte', 'bytes', 'octect', 'octects'], symbols: ['B'], ratio: 8 },
+		// The misspelled `octect` and `octects` are kept for backwards compatibility
+		{ names: ['byte', 'bytes', 'octet', 'octets', 'octect', 'octects'], symbols: ['B'], ratio: 8 },
 		{ macro: Macros.iec, names: ['byte', 'bytes'], symbols: ['B'], ratio: 8 },
 		{ macro: Macros.si, names: ['byte', 'bytes'], symbols: ['B'], ratio: 8 },
 
