@@ -14,7 +14,7 @@ export const volume: Measure = {
 			symbols: ['m³', 'm3'],
 			ratio: 1,
 		},
-		{ macro: Macros.volumeSi, names: ['meter', 'meters'], symbols: ['m3', 'm³'], ratio: 1 },
+		{ macro: Macros.volumeSi, names: ['meter', 'meters', 'metre', 'metres'], symbols: ['m3', 'm³'], ratio: 1 },
 
 		{
 			names: ['liter', 'liters', 'litre', 'litres'],

@@ -20,6 +20,8 @@ describe('conversions', () => {
 		{ from: [1, 'gallon'], to: [0.003_785_411_784, 'm3'] },
 		{ from: [1, 'quart'], to: [946.352_946_000_000_1, 'cm3'] },
 		{ from: [1, 'Pm3'], to: [1e45, 'm3'] },
+		{ from: [1, 'cubic centimetre'], to: [1, 'cubic centimeter'] },
+		{ from: [2, 'cubic metres'], to: [2000, 'cubic decimetres'] },
 
 		{ from: [1, 'ft3'], to: [0.028_316_846_592, 'm3'] },
 		{ from: [1, 'yd3'], to: [0.764_554_857_984, 'm3'] },
