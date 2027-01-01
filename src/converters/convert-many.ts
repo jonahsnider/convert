@@ -3,15 +3,10 @@ import type { BestKind } from '../types/public.ts';
 import type { BestUnits, Unit } from '../types/units.ts';
 import { convert } from './convert.ts';
 
-const splitExpression = /(-?(?:\d+)?\.?\d+)\s?(\S+)/g;
-
-type ConverterThis = {
-	_search: RegExpExecArray;
-	_value: string;
-};
+const createSplitExpression = () => /(-?(?:\d+)?\.?\d+)\s?(\S+)/g;
 
 function to(
-	this: ConverterThis,
+	firstMatch: RegExpExecArray,
 	unit: Unit | 'best',
 	kind?: BestKind | undefined,
 	options?: BestConversionOptions | undefined,
@@ -22,8 +17,12 @@ function to(
 	let resolvedUnit: BestUnits;
 	let isFirstPass = true;
 
+	// The first match validates the input. Resume after it on every call.
+	const splitExpression = createSplitExpression();
+	splitExpression.lastIndex = firstMatch.index + firstMatch[0].length;
+	let match: RegExpExecArray | null = firstMatch;
 	do {
-		const converted = convert(Number(this._search[1]), this._search[2] as Unit).to(
+		const converted = convert(Number(match[1]), match[2] as Unit).to(
 			// biome-ignore lint/style/noNonNullAssertion: isBest and not isFirstPass implies resolvedUnit
 			(isBest && !isFirstPass ? resolvedUnit! : unit) as Unit,
 		) as number | BestConversion<number, BestUnits>;
@@ -36,9 +35,8 @@ function to(
 			result += converted as number;
 		}
 
-		// biome-ignore lint/style/noNonNullAssertion: do while loop implies this._search is not null
-		this._search = splitExpression.exec(this._value)!;
-	} while (this._search);
+		match = splitExpression.exec(firstMatch.input);
+	} while (match);
 
 	if (isBest) {
 		// The measure isn't known statically here, so the exclude list can't be narrowed to its best units
@@ -62,7 +60,7 @@ function to(
  * @public
  */
 export function convertMany(value: string): Converter<number, Unit> {
-	splitExpression.lastIndex = 0;
+	const splitExpression = createSplitExpression();
 	const search = splitExpression.exec(value);
 
 	if (!search) {
@@ -71,9 +69,6 @@ export function convertMany(value: string): Converter<number, Unit> {
 
 	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 	return {
-		to: to.bind({
-			_search: search,
-			_value: value,
-		}),
+		to: to.bind(undefined, search),
 	} as Converter<number, Unit>;
 }

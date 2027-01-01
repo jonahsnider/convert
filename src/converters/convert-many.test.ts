@@ -27,6 +27,21 @@ describe('conversions', () => {
 		expect(convertMany(from).to(to[1] as any)).toBe(to[0]);
 	});
 
+	test('keeps saved converters independent', () => {
+		const time = convertMany('1h 30min');
+		const length = convertMany('2500mm 4cm');
+
+		expect(time.to('min')).toBe(90);
+		expect(length.to('mm')).toBe(2540);
+	});
+
+	test('converts the same input more than once', () => {
+		const time = convertMany('   1h 30min');
+
+		expect(time.to('min')).toBe(90);
+		expect(time.to('s')).toBe(5400);
+	});
+
 	describe('convert to best', () => {
 		type TestCase = {
 			from: [value: string] | [value: string, bestKind: BestKind];
