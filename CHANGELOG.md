@@ -1,5 +1,16 @@
 # Changelog
 
+## [9.0.0](https://github.com/jonahsnider/convert/compare/v8.3.0...v9.0.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* drop CommonJS output with zshy 0.9 and TypeScript 7
+
+### Build System
+
+* drop CommonJS output with zshy 0.9 and TypeScript 7 ([1fc6e34](https://github.com/jonahsnider/convert/commit/1fc6e349a6bfa6a5c2d5b674de306a4ac4208ab7))
+
 ## [8.3.0](https://github.com/jonahsnider/convert/compare/v8.2.1...v8.3.0) (2026-12-14)
 
 
