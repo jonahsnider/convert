@@ -13,7 +13,8 @@ export const illuminance: Measure = {
 		{ names: ['lumen per square meter'], symbols: ['lm/m2', 'lm/m²'], ratio: 1 },
 
 		// https://en.wikipedia.org/wiki/Foot-candle
-		{ names: ['foot-candle', 'foot candle'], symbols: ['fc', 'ft-c'], ratio: 10.764 },
+		// 1 fc = 1 lm/ft² = 1 / 0.3048² lx, exactly
+		{ names: ['foot-candle', 'foot candle'], symbols: ['fc', 'ft-c'], ratio: 1 / 0.3048 ** 2 },
 
 		// https://en.wikipedia.org/wiki/Phot
 		{ names: ['phot'], symbols: ['ph'], ratio: 10_000 },
